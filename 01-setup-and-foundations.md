@@ -24,7 +24,7 @@
 - **د)** یک ربات بررسی کد (Code Review) که روی پول‌ریکوئست‌های گیت‌هاب کامنت می‌گذارد.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
-<p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
+<p><strong>پاسخ صحیح: گزینه «الف»</strong></p>
 <p>کلود کد به صورت محلی به عنوان یک ابزار خط فرمان روی رایانه شما اجرا می‌شود؛ می‌تواند فایل‌ها را بخواند، دستورات شل را ران کند و کدها را ویرایش نماید، اما هر اقدام پرمخاطره با یک تاییدیه امنیتی متوقف می‌شود.</p>
 </details>
 
@@ -58,6 +58,8 @@
 توصیه رسمی استفاده از نصاب بومی (Native Installer) از طریق دستور curl در مک/لینوکس یا PowerShell در ویندوز است؛ زیرا نیازی به پیکربندی دستی Node.js ندارد و به‌روزرسانی‌های جدید را خودکار دریافت می‌کند. روش npm نیز برای توسعه‌دهندگانی که ترجیح می‌دهند با زنجیره ابزار جاوااسکریپت کار کنند کاملاً در دسترس است.
 
 > 💡 **نکته کلیدی:** You need a Claude account with a **Pro or Max plan** (or an Anthropic API key). The install itself is free — the agent needs the account to think with.
+>
+> 🔓 **جایگزین رایگان، محلی و بدون تحریم (Ollama):** اگر به حساب Claude یا کلید API آنتروپیک دسترسی نداری، می‌توانی همان الگوی ایجنت کدنویسی ترمینالی را به‌صورت رایگان و روی سیستم خودت با ابزارهای متن‌باز مثل **Aider**، **OpenCode** یا **Roo Code** متصل به **Ollama** (مدل‌هایی مثل `qwen3` یا `qwen2.5-coder`) اجرا کنی.
 
 #### دستورات نصب پلتفرم‌های مختلف:
 - **macOS / Linux:**
@@ -100,7 +102,7 @@ Ask the agent to describe your repo. If it can list files and summarize the stru
 - **د)** پوشه مخفی .git در پروژه.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
-<p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
+<p><strong>پاسخ صحیح: گزینه «الف»</strong></p>
 <p>دایرکتوری‌ای که دستور claude را در آن فراخوانی می‌کنید، ریشه کاری ایجنت می‌شود و تمامی ابزارهای خواندن، جستجو و ویرایش فایل در همان محدوده فعال خواهند بود.</p>
 </details>
 
@@ -121,7 +123,7 @@ Ask the agent to describe your repo. If it can list files and summarize the stru
 ```text
 [کاربر]: Open the README and tell me what this project does in one sentence.
 [کلود کد]: I'll read the README first, then summarize.
-[کلود کد]: It's an interactive curriculum that teaches three agentic coding tools — Claude Code, Codex for mobile, and Antigravity — end to end.
+[کلود کد]: این یک دوره‌ی تعاملی است که کار با ایجنت کدنویسی کلود کد (Claude Code) را از پایه تا سطح حرفه‌ای آموزش می‌دهد.
 [کاربر]: Are there any failing tests?
 [کلود کد]: Let me check by running the test suite.
 [کلود کد]: Two tests, both passing. The suite is green.
@@ -135,7 +137,7 @@ Ask the agent to describe your repo. If it can list files and summarize the stru
 - **د)** چون ایجنت همیشه قبل از هر کاری باید فایل README.md را بخواند.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
-<p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
+<p><strong>پاسخ صحیح: گزینه «الف»</strong></p>
 <p>ایجنت بر خلاف مدل‌های سنتی حدس نمی‌زند؛ بلکه با فراخوانی ابزار Read، داده‌های مستند و زنده را از دیسک واکشی کرده و پاسخی کاملاً بر پایه واقعیت (Grounded) تولید می‌کند.</p>
 </details>
 
@@ -146,7 +148,7 @@ Ask the agent to describe your repo. If it can list files and summarize the stru
 - **د)** ابزار → کاربر → ایجنت → ابزار.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
-<p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
+<p><strong>پاسخ صحیح: گزینه «الف»</strong></p>
 <p>چرخه استاندارد ایجنتیک شامل: دریافت پرامپت کاربر، تحلیل نیاز به ابزار، اجرای ابزار و دریافت نتیجه، و سرانجام فرموله‌سازی پاسخ نهایی است.</p>
 </details>
 
@@ -198,7 +200,7 @@ Ask the agent to describe your repo. If it can list files and summarize the stru
 - **د)** چون اضافه کردن قید در میانه کار نشست را ریست می‌کند.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
-<p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
+<p><strong>پاسخ صحیح: گزینه «الف»</strong></p>
 <p>قیودی که از ابتدا مشخص باشند از گام اول در مسیر صحیح برنامه‌ریزی می‌شوند؛ اما قیود ناگهانی باعث شکست چرخه فعلی و هدررفت شدید زمان و توکن می‌شوند.</p>
 </details>
 
@@ -243,7 +245,7 @@ Create ~/.claude/CLAUDE.md for cross-project preferences (your tone, your defaul
 - **د)** لیست تمام فایل‌های موجود در ریپازیتوری.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
-<p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
+<p><strong>پاسخ صحیح: گزینه «الف»</strong></p>
 <p>فایل CLAUDE.md باید خلاصه و تلگرافی باشد و فقط اطلاعاتی را شامل شود که ایجنت خودش نمی‌تواند از روی کدهای منبع بفهمد.</p>
 </details>
 
@@ -254,7 +256,7 @@ Create ~/.claude/CLAUDE.md for cross-project preferences (your tone, your defaul
 - **د)** در رجیستری سیستم‌عامل.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
-<p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
+<p><strong>پاسخ صحیح: گزینه «الف»</strong></p>
 <p>فایل `~/.claude/CLAUDE.md` در دایرکتوری خانگی کاربر قرار دارد و تنظیمات شخصی او را در تمام پروژه‌ها زیر لایه تنظیمات پروژه تزریق می‌کند.</p>
 </details>
 

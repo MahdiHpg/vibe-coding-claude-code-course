@@ -284,16 +284,31 @@ Run prettier on every Edit/Write to keep code consistent without asking the agen
 Block the agent from running risky commands without asking. The hook intercepts and you decide.
 - **روش راستی‌آزمایی:** `Bash calls now route through your script. Add a deny list for things like `rm -rf /` and `git push --force`.`
 
+> 📘 **ساختار واقعی JSON هوک‌ها (در `.claude/settings.json` یا `.claude/settings.local.json`):**
+> فایل تنظیمات کلود کد در مسیر `.claude/settings.json` (مشترک در گیت) یا `.claude/settings.local.json` (تنظیمات شخصی بدون کامیت) قرار می‌گیرد. درون هر رویداد (`PreToolUse` / `PostToolUse`)، دستورات باید داخل آرایه‌ی `"hooks"` با نوع `"type": "command"` تعریف شوند:
+> ```json
+> {
+>   "hooks": {
+>     "PostToolUse": [
+>       {
+>         "matcher": "Edit|Write",
+>         "hooks": [{ "type": "command", "command": "npx prettier --write ..." }]
+>       }
+>     ]
+>   }
+> }
+> ```
+
 ### 📝 آزمون سنجش درک مطلب و تمرین فصل
 **پرسش 1:** تنظیمات هوک‌ها (Hooks) در کجا تعریف و نگه‌داری می‌شوند؟
 - **الف)** در کرنل سیستم‌عامل.
-- **ب)** در فایل تنظیمات کلود کد در مسیر `.claude/config.json` یا تنظیمات پروژه تحت کلید hooks.
+- **ب)** در فایل تنظیمات کلود کد در مسیر `.claude/settings.json` (یا `.claude/settings.local.json` برای تنظیمات شخصی) تحت کلید `hooks`.
 - **ج)** در داخل کدهای سورس برنامه.
 - **د)** در متغیرهای فایل .env.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
 <p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
-<p>هوک‌ها درون تنظیمات پیکربندی کلود کد قرار می‌گیرند و به ابزارها و الگوهای دستورات متصل می‌شوند.</p>
+<p>هوک‌ها درون فایل <code>.claude/settings.json</code> (یا <code>.claude/settings.local.json</code>) و زیر کلید <code>hooks</code> با ساختار آرایه‌ی <code>hooks</code> و <code>"type": "command"</code> تعریف می‌شوند و به ابزارها و الگوهای دستورات متصل می‌گردند.</p>
 </details>
 
 #### 📚 واژگان تخصصی این درس:
