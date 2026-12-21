@@ -1,7 +1,7 @@
 # فصل سوم: قابلیت‌های پیشرفته و قدرت‌بخش
 
 > 📖 **منبع رسمی:** [Vibe Code School — Claude Code Course](https://vibecodeschool.com/courses/claude-code-vibe-coding)
-> 🎯 **هدف این فصل:** دستورات اسلش توکار، اسلش کامندهای اختصاصی، مهارت‌های ایجنت (Agent Skills)، ساب‌ایجنت‌ها، مود برنامه‌ریزی (Plan Mode)، هوک‌های قبل و بعد از ابزار (Hooks) و سرورهای MCP — جعبه‌ابزاری که کلود کد را مطابق میل شما منعطف می‌سازد.
+> 🎯 **هدف این فصل:** دستورات اسلش توکار، اسلش کامندهای اختصاصی، مهارت‌های ایجنت (Agent Skills)، ساب‌ایجنت‌ها، مود برنامه‌ریزی (Plan Mode)، هوک‌های قبل و بعد از ابزار (Hooks) و سرورهای MCP — جعبه‌ابزاری که کلود کد را دقیقاً مطابق میل تو منعطف می‌سازد.
 
 ---
 
@@ -9,51 +9,51 @@
 
 **برچسب:** `کارگاه عملی 🛠️` | **شناسه درس:** `cc-12-slash-commands` | **زمان مطالعه:** ۸ دقیقه
 
-> 💡 **خلاصه اجرایی:** دستورات میانبر حیاتی: /init, /clear, /resume, /compact, /rewind, /model, /doctor, /cost. شناخت این‌ها مرز بین گیج شدن و هدایت مقتدرانه است.
+> 💡 **خلاصه اجرایی:** دستورات میانبر حیاتی: `/init`, `/clear`, `/resume`, `/compact`, `/rewind`, `/model`, `/doctor`, `/cost`. شناخت این‌ها مرز بین گیج شدن و هدایت مقتدرانه است.
 
 ### تبیین مفهومی و اصول مهندسی
 دستورات اسلش میانبرهای درجه یک در محیط کلود کد هستند:
-- دستور /init: پروژه را اسکن کرده و CLAUDE.md پایه را تولید می‌کند.
-- دستور /clear: نشست جاری را کاملاً پاک می‌کند اما حافظه CLAUDE.md را حفظ می‌نماید؛ برای شروع تسک جدید ضروری است.
-- دستور /compact: نشست طولانی را خلاصه می‌کند تا حافظه کانتکست آزاد شود بدون این‌که پیوستگی کار از بین برود.
-- دستور /rewind (یا دوبار زدن کلید Escape): ماشین زمان شماست! کدهای تغییریافته یا مکالمه را به چک‌پوینت‌های قبلی برمی‌گرداند بدون درگیر شدن با گیت.
-- دستور /model: سوئیچ سریع بین مدل‌ها (مثلاً استفاده از Opus برای طراحی معماری و سپس استفاده از Haiku برای ادیت‌های سریع).
+- دستور `/init`: پروژه را اسکن کرده و `CLAUDE.md` پایه را تولید می‌کند.
+- دستور `/clear`: نشست جاری را کاملاً پاک می‌کند اما حافظه `CLAUDE.md` را حفظ می‌نماید؛ برای شروع تسک جدید و فرار از **Context Rot** (فرسودگی کانتکست) ضروری است.
+- دستور `/compact`: نشست طولانی را خلاصه می‌کند تا حافظه کانتکست آزاد شود بدون این‌که پیوستگی کار از بین برود.
+- دستور `/rewind` (یا دوبار زدن کلید `Escape`): **ماشین زمان (Time-travel)** توست! کدهای تغییریافته یا مکالمه را به چک‌پوینت‌های قبلی برمی‌گرداند بدون درگیر شدن با گیت.
+- دستور `/model`: سوئیچ سریع بین مدل‌ها (مثلاً استفاده از Opus برای طراحی معماری و سپس Haiku برای ادیت‌های سریع و ارزان).
 
 ### 🛠️ کارگاه عملی و مراحل گام‌به‌گام (Hands-on Walkthrough)
-#### گام 01: Try /init
-Generates or updates CLAUDE.md by reading your repo. Use it once per project, then prune the output.
-- **روش راستی‌آزمایی:** `A CLAUDE.md is written or updated at the project root.`
+#### گام 01: تست دستور `/init`
+با خواندن مخزن، فایل `CLAUDE.md` را می‌سازد یا آپدیت می‌کند. برای هر پروژه یک‌بار اجرا کن و بعد خطوط اضافه را هرس کن.
+- **روش راستی‌آزمایی:** فایل `CLAUDE.md` در ریشه پروژه نوشته یا به‌روزرسانی می‌شود.
 
-#### گام 02: Use /clear when context drifts
-/clear wipes the conversation but keeps your project memory. Run it when you switch tasks — fresh context produces sharper plans.
-- **روش راستی‌آزمایی:** `The chat starts a new session; CLAUDE.md is still loaded.`
+#### گام 02: پاک‌سازی با `/clear` وقتی بحث منحرف می‌شود
+`/clear` گفتگو را پاک می‌کند اما حافظه پروژه (`CLAUDE.md`) را نگه می‌دارد. هر وقت تسک عوض شد اجرا کن — کانتکست تازه برنامه‌های تیزتری می‌سازد.
+- **روش راستی‌آزمایی:** چت با یک نشست جدید شروع می‌شود در حالی که `CLAUDE.md` هنوز لود است.
 
-#### گام 03: Resume a long session with /resume
-If you closed Claude Code and want to pick up where you left off, /resume loads the previous session.
-- **روش راستی‌آزمایی:** `The agent restates the goal of the prior session before you continue.`
+#### گام 03: ادامه کار با `/resume`
+اگر کلود کد را بستی و خواستی از همان‌جا ادامه بدهی، `/resume` سشن قبلی را بالا می‌آورد.
+- **روش راستی‌آزمایی:** ایجنت قبل از ادامه کار، هدف نشست قبلی را یادآوری می‌کند.
 
-#### گام 04: Compact when you must keep going
-/compact summarizes the conversation so far so context doesn't blow up. Less destructive than /clear when you need continuity.
-- **روش راستی‌آزمایی:** `The session continues with a much smaller context window than before.`
+#### گام 04: فشرده‌سازی با `/compact`
+وقتی وسط یک کار پیوسته هستی و کانتکست دارد سرریز می‌شود، `/compact` گفتگو را خلاصه می‌کند تا بدون پاک کردن کامل سشن جا باز شود.
+- **روش راستی‌آزمایی:** نشست با پنجره کانتکست بسیار سبک‌تر ادامه پیدا می‌کند.
 
-#### گام 05: Rewind when a change goes sideways
-Claude Code checkpoints your files before each change. /rewind (or double-tap Escape) opens the checkpoint picker — restore the code, the conversation, or both. It's the undo button that makes bold experiments cheap.
-- **روش راستی‌آزمایی:** `A picker lists recent checkpoints; selecting one restores that state without touching your git history.`
+#### گام 05: برگشت به عقب با `/rewind`
+کلود کد قبل از هر تغییر، از فایل‌هایت چک‌پوینت می‌گیرد. دستور `/rewind` (یا دو بار زدن `Escape`) منوی چک‌پوینت را باز می‌کند تا کد، مکالمه یا هر دو را برگردانی — دکمه Undo قدرتمندی که آزمایش‌های جسورانه را بی‌هزینه می‌کند.
+- **روش راستی‌آزمایی:** منویی از چک‌پوینت‌های اخیر باز می‌شود و انتخاب یکی بدون دستکاری تاریخچه گیت، پروژه را برمی‌گرداند.
 
-#### گام 06: Match the model to the task
-/model switches models mid-session. Reach for the frontier tier (Opus 4.8, or the Claude 5 family where available) on hard refactors and planning; drop to Haiku 4.5 for fast, cheap iteration on simple edits.
-- **روش راستی‌آزمایی:** `The picker shows the active model; the status line reflects your choice on the next turn.`
+#### گام 06: تطبیق مدل با تسک (`/model`)
+دستور `/model` وسط نشست مدل را عوض می‌کند. برای ریفکتورهای سخت و معماری سراغ مدل رده‌بالا (مثل Opus 4.8 یا خانواده Claude 5 در صورت دسترسی) برو و برای ادیت‌های ساده و تکرار سریع، روی Haiku 4.5 بیا تا سرعتت چند برابر و هزینه‌ات ناچیز شود.
+- **روش راستی‌آزمایی:** لیست انتخابگر مدل فعال را نشان می‌دهد و نوار وضعیت در نوبت بعدی تغییر را نمایش می‌دهد.
 
 ### 📝 آزمون سنجش درک مطلب و تمرین فصل
 **پرسش 1:** تفاوت میان دستورات `/clear` و `/compact` در چیست؟
 - **الف)** هیچ تفاوتی ندارند و نام مستعار یکدیگرند.
-- **ب)** دستور /clear کل گفتگو را پاک می‌کند؛ در حالی که /compact آن را خلاصه کرده تا فضا آزاد شود اما پیوستگی کار حفظ گردد.
-- **ج)** دستور /clear ابزارها را فعال نگه می‌دارد اما /compact آن‌ها را غیرفعال می‌سازد.
-- **د)** دستور /compact سریع‌تر از /clear اجرا می‌شود.
+- **ب)** دستور `/clear` کل گفتگو را پاک می‌کند؛ در حالی که `/compact` آن را خلاصه کرده تا فضا آزاد شود اما پیوستگی کار حفظ گردد.
+- **ج)** دستور `/clear` ابزارها را فعال نگه می‌دارد اما `/compact` آن‌ها را غیرفعال می‌سازد.
+- **د)** دستور `/compact` سریع‌تر از `/clear` اجرا می‌شود.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
 <p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
-<p>دستور /clear برای شروع یک تسک کاملاً جدید است؛ اما /compact برای ادامه‌دادن کارهای طولانی با کانتکست بهینه‌شده استفاده می‌شود.</p>
+<p>دستور <code>/clear</code> برای شروع یک تسک کاملاً جدید است؛ اما <code>/compact</code> برای ادامه‌دادن کارهای طولانی با کانتکست بهینه‌شده استفاده می‌شود.</p>
 </details>
 
 **پرسش 2:** دستور `/rewind` چه چیزی را بازمی‌گرداند؟
@@ -64,16 +64,15 @@ Claude Code checkpoints your files before each change. /rewind (or double-tap Es
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
 <p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
-<p>دستور /rewind ماشین زمان کلود کد است و به شما اجازه می‌دهد کدهای تغییریافته یا کانتکست چت را بدون دستکاری گیت به حالت قبل برگردانید.</p>
+<p>دستور <code>/rewind</code> ماشین زمان کلود کد است و به تو اجازه می‌دهد کدهای تغییریافته یا کانتکست چت را بدون دستکاری گیت به حالت قبل برگردانی.</p>
 </details>
 
-#### 📚 واژگان تخصصی این درس:
-- **Clearing:** Wiping the session so the next request starts from an empty context window, keeping only the standing instructions.
-- **Context:** Everything the agent currently has in front of it that bears on the task: loaded files, your messages, tool results so far.
-- **Model:** The trained network itself: billions of parameters that turn a context into the next token, and nothing more.
-- **Session:** One continuous run with an agent, from an empty context to the moment you clear it, close it, or hand its work off.
-- **Compaction:** Replacing the session so far with a shorter summary of it, freeing the context window at the cost of detail.
-- **Slash command:** A typed /name shortcut that runs a built-in action or expands a saved prompt, so the prompts you reuse live in the repo.
+#### 📚 واژگان و اسلنگ تخصصی این درس:
+- **پاک‌سازی (`Clearing`):** صفر کردن نشست برای شروع با پنجره کانتکست خالی و نگه‌داشتن تنها دستورالعمل‌های پایه (`CLAUDE.md`).
+- **کانتکست (`Context`):** هر چیزی که الان جلوی چشم مدل است: فایل‌های خوانده‌شده، پیام‌های تو و خروجی ابزارها.
+- **پنجره کانتکست (`Context Window`):** بافر با اندازه ثابت از توکن‌ها که مدل یک‌جا می‌بیند؛ اگر چیزی داخلش نباشد، مدل از وجودش بی‌خبر است.
+- **فشرده‌سازی (`Compaction`):** جایگزینی تاریخچه سشن با یک خلاصه فشرده برای فرار از *Context Rot* و آزاد کردن فضا.
+- **نشست (`Session`):** یک اجرای پیوسته با ایجنت، از کانتکست خالی تا زمان `/clear` یا خروج.
 
 ---
 
@@ -81,42 +80,42 @@ Claude Code checkpoints your files before each change. /rewind (or double-tap Es
 
 **برچسب:** `کارگاه عملی 🛠️` | **شناسه درس:** `cc-13-custom-slash-commands` | **زمان مطالعه:** ۷ دقیقه
 
-> 💡 **خلاصه اجرایی:** پرامپت‌های پرتکرار تیم را به دستوراتی تک‌کلمه‌ای با یک کلید تبدیل کنید و آن‌ها را در پوشه `.claude/commands/` نگه‌داری نمایید.
+> 💡 **خلاصه اجرایی:** پرامپت‌های پرتکرار تیم را به دستوراتی تک‌کلمه‌ای تبدیل کن و آن‌ها را در پوشه `.claude/commands/` نگه‌داری کن.
 
 ### تبیین مفهومی و اصول مهندسی
-با ایجاد فایل‌های مارک‌داون در مسیر `.claude/commands/`، می‌توانید فرامینی مانند `/review.md` یا `/fix-issue.md` بسازید. این فایل‌ها می‌توانند متغیرهای آرگومان `$ARGUMENTS` را دریافت کرده و یک پروسه استاندارد و مهندسی‌شده را برای کل تیم تضمین کنند.
+با ساختن فایل‌های مارک‌داون در مسیر `.claude/commands/`، می‌توانی فرامینی مثل `/review-pr` یا `/fix-issue` بسازی. این فایل‌ها متغیر ورودی `$ARGUMENTS` را دریافت می‌کنند و یک ورک‌فلو استاندارد و مهندسی‌شده را برای کل تیم تضمین می‌کنند.
 
 ### 🛠️ کارگاه عملی و مراحل گام‌به‌گام (Hands-on Walkthrough)
-#### گام 01: Create the commands folder
-Inside your repo, create the directory if it doesn't exist.
-- **روش راستی‌آزمایی:** `.claude/commands/ exists at your project root.`
+#### گام 01: ساخت پوشه دستورات
+درون مخزن پروژه پوشه `.claude/commands/` را بساز.
+- **روش راستی‌آزمایی:** دایرکتوری `.claude/commands/` در ریشه پروژه وجود دارد.
 
-#### گام 02: Author the command
-Write a markdown file with the prompt you want fired. Use $ARGUMENTS for inline arguments.
-- **روش راستی‌آزمایی:** `.claude/commands/review-pr.md exists with that content.`
+#### گام 02: نوشتن فایل دستور
+یک فایل مارک‌داون با پرامپتی که می‌خواهی اجرا شود بنویس و برای آرگومان‌های خط فرمانی از `$ARGUMENTS` استفاده کن.
+- **روش راستی‌آزمایی:** فایل `.claude/commands/review-pr.md` با محتوای مورد نظر ذخیره می‌شود.
 
-#### گام 03: Use it
-From any session in that repo, type the command.
-- **روش راستی‌آزمایی:** `The agent runs the prompt with 'auth module' substituted into $ARGUMENTS.`
+#### گام 03: اجرا در نشست
+از هر سشن در آن مخزن، دستور را تایپ کن (مثلاً `/review-pr auth module`).
+- **روش راستی‌آزمایی:** ایجنت پرامپت را با جایگذاری `'auth module'` به‌جای `$ARGUMENTS` اجرا می‌کند.
 
-#### گام 04: Iterate
-Run the command. If the output is too long, too short, or wrong — edit the markdown and re-run. Slash commands evolve like any other prompt.
-- **روش راستی‌آزمایی:** `After edits, the new behavior is live on the next invocation. No reload needed.`
+#### گام 04: اصلاح و تکرار (`Iterate`)
+اگر خروجی خیلی طولانی، کوتاه یا اشتباه بود، فایل مارک‌داون را ویرایش و دوباره اجرا کن؛ اسلش‌کامندها بدون نیاز به ری‌لود در لحظه آپدیت می‌شوند.
+- **روش راستی‌آزمایی:** رفتار جدید بلافاصله در اجرای بعدی اعمال می‌شود.
 
 ### 📝 آزمون سنجش درک مطلب و تمرین فصل
 **پرسش 1:** دستورات اسلش سفارشی (Custom Slash Commands) در چه مسیری ذخیره می‌شوند؟
-- **الف)** در فایل `.claude/config.json`.
+- **الف)** در فایل `.claude/prompts.json`.
 - **ب)** در مسیر `.claude/commands/` به صورت فایل‌های مارک‌داون (`.md`).
 - **ج)** در ریشه پروژه در فایل CLAUDE.md.
 - **د)** در تنظیمات گلوبال کاربری سیستم‌عامل.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
 <p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
-<p>هر فایل مارک‌داون درون مسیر `.claude/commands/<name>.md` مستقیماً به یک دستور اسلش جدید به نام `/<name>` تبدیل می‌شود.</p>
+<p>هر فایل مارک‌داون درون مسیر <code>.claude/commands/&lt;name&gt;.md</code> مستقیماً به یک دستور اسلش جدید به نام <code>/&lt;name&gt;</code> تبدیل می‌شود.</p>
 </details>
 
-#### 📚 واژگان تخصصی این درس:
-- **Slash command:** A typed /name shortcut that runs a built-in action or expands a saved prompt, so the prompts you reuse live in the repo.
+#### 📚 واژگان و اسلنگ تخصصی این درس:
+- **دستور اسلش (`Slash command`):** میانبر `/name` برای اجرای اکشن توکار یا باز کردن یک پرامپت آماده تیمی داخل ریپازیتوری.
 
 ---
 
@@ -124,32 +123,32 @@ Run the command. If the output is too long, too short, or wrong — edit the mar
 
 **برچسب:** `کارگاه عملی 🛠️` | **شناسه درس:** `cc-28-agent-skills` | **زمان مطالعه:** ۹ دقیقه
 
-> 💡 **خلاصه اجرایی:** مهارت یا Skill پوشه‌ای است شامل یک فایل SKILL.md، به همراه اسکریپت‌ها، قالب‌ها و راهنماها؛ روش استاندارد آموزش رفتارهای جدید به ایجنت.
+> 💡 **خلاصه اجرایی:** مهارت یا `Skill` پوشه‌ای است شامل یک فایل `SKILL.md` به همراه اسکریپت‌ها، قالب‌ها و راهنماها؛ روش استاندارد آموزش رفتارهای تخصصی به ایجنت.
 
 ### تبیین مفهومی و اصول مهندسی
-اسکیل‌ها زمانی به کار می‌آیند که می‌خواهید ایجنت در یک دامنه خاص (مثل نوشتن کوئری بهینه برای دیتابیس، تبدیل کدهای فیگما به تیل‌ویند، یا بررسی چک‌لیست سئو) با تخصص کامل و متودولوژی خاص عمل کند. اسکیل‌ها به صورت خودکار با برچسب‌های متنی و نیازمندی‌های پرامپت فعال می‌شوند.
+اسکیل‌ها وقتی به کار می‌آیند که می‌خواهی ایجنت در یک دامنه خاص (مثل نوشتن کوئری بهینه، تبدیل کدهای فیگما به تیل‌ویند، یا بررسی چک‌لیست سئو) با تخصص کامل عمل کند. مزیت کلیدی اسکیل‌ها **بارگذاری تنبل (Lazy Loading / Progressive Disclosure)** است: ایجنت اول فقط عنوان و توضیح یک‌خطی اسکیل‌ها را می‌بیند و فقط وقتی تسک تو به آن ربط داشت متن کاملش را لود می‌کند.
 
 ### 🛠️ کارگاه عملی و مراحل گام‌به‌گام (Hands-on Walkthrough)
-#### گام 01: Scaffold a skill
-Project skills live in .claude/skills/<name>/SKILL.md. Personal ones live in ~/.claude/skills/ and follow you across projects.
-- **روش راستی‌آزمایی:** `The folder exists at your project root.`
+#### گام 01: ساخت اسکلت اسکیل (`Scaffold a skill`)
+اسکیل‌های پروژه در `.claude/skills/<name>/SKILL.md` و اسکیل‌های شخصی تو در `~/.claude/skills/` زندگی می‌کنند و در همه پروژه‌ها همراهت هستند.
+- **روش راستی‌آزمایی:** پوشه اسکیل در ریشه پروژه یا پوشه خانگی وجود دارد.
 
-#### گام 02: Write SKILL.md
-Frontmatter carries the name and — most importantly — the description Claude matches against. The body is the playbook.
-- **روش راستی‌آزمایی:** `SKILL.md exists with frontmatter and numbered instructions.`
+#### گام 02: نگارش `SKILL.md`
+بخش Frontmatter شامل `name` و مهم‌تر از آن `description` است که کلود بر اساس آن تشخیص می‌دهد چه زمانی اسکیل را صدا بزند؛ بدنه فایل هم راهنمای قدم‌به‌قدم (**Playbook**) است.
+- **روش راستی‌آزمایی:** فایل `SKILL.md` با frontmatter و دستورالعمل‌های شماره‌گذاری‌شده آماده است.
 
-#### گام 03: Trigger it naturally
-Don't type a slash command — just ask in plain language and watch Claude pick the skill up.
-- **روش راستی‌آزمایی:** `The transcript shows the skill loading, then the playbook being followed step by step.`
+#### گام 03: فعال‌سازی طبیعی (`Trigger naturally`)
+لازم نیست دستور اسلش بزنی — فقط به زبان عادی تسک را بخواه تا کلود خودش اسکیل مرتبط را بیدار کند.
+- **روش راستی‌آزمایی:** در لاگ می‌بینی که اسکیل لود شده و دستورالعمل‌هایش گام‌به‌گام اجرا می‌شوند.
 
-#### گام 04: Tune the description
-If the skill didn't fire, the description didn't match how you actually ask. Rewrite it with the phrases you'd really use — that line is the routing layer.
-- **روش راستی‌آزمایی:** `The same natural-language ask now reliably triggers the skill.`
+#### گام 04: تنظیم دقیق `description`
+اگر اسکیل فعال نشد، یعنی توضیحات `description` با لحنی که تو درخواست می‌دهی همخوان نیست. آن را با عبارت‌های واقعی خودت بازنویسی کن — این خط در واقع **لایه مسیریابی (Routing Layer)** اسکیل است.
+- **روش راستی‌آزمایی:** همان درخواست به زبان طبیعی این بار مطمئن اسکیل را فعال می‌کند.
 
 ### 📝 آزمون سنجش درک مطلب و تمرین فصل
 **پرسش 1:** تفاوت کلیدی میان یک دستور اسلش (Slash Command) و یک مهارت ایجنت (Agent Skill) در چیست؟
 - **الف)** دستورات اسلش سریع‌تر هستند اما اسکیل‌ها کندترند.
-- **ب)** دستور اسلش صریحاً توسط کاربر با تایپ کاراکتر / فراخوانی می‌شود؛ در حالی که مهارت به صورت خودکار توسط ایجنت بر اساس محتوای پرامپت فعال می‌گردد.
+- **ب)** دستور اسلش صریحاً توسط کاربر با تایپ کاراکتر `/` فراخوانی می‌شود؛ در حالی که مهارت به صورت خودکار توسط ایجنت بر اساس محتوای پرامپت فعال می‌گردد.
 - **ج)** اسکیل‌ها فقط در زبان پایتون کار می‌کنند.
 - **د)** هیچ تفاوتی ندارند.
 
@@ -166,13 +165,12 @@ If the skill didn't fire, the description didn't match how you actually ask. Rew
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
 <p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
-<p>بارگذاری تنبل (Lazy Loading): فقط توصیف یک‌خطی مهارت‌ها در کانتکست است؛ محتوای کامل SKILL.md تنها در صورت تطابق با تسک بارگذاری می‌گردد.</p>
+<p>بارگذاری تنبل (Lazy Loading / Progressive Disclosure): فقط توصیف یک‌خطی مهارت‌ها در کانتکست است؛ محتوای کامل <code>SKILL.md</code> تنها در صورت تطابق با تسک بارگذاری می‌گردد.</p>
 </details>
 
-#### 📚 واژگان تخصصی این درس:
-- **Skill:** A named, reusable procedure the agent loads on demand: a folder of instructions and optional scripts, used when a task matches.
-- **Slash command:** A typed /name shortcut that runs a built-in action or expands a saved prompt, so the prompts you reuse live in the repo.
-- **Progressive disclosure:** Giving the agent a short index up front and letting it load the detail only when a task calls for it.
+#### 📚 واژگان و اسلنگ تخصصی این درس:
+- **مهارت (`Skill`):** یک رویه قابل استفاده مجدد شامل فایل دستورالعمل و اسکریپت‌ها که ایجنت سر بزنگاه و خودکار بارگذاری‌اش می‌کند.
+- **افشای تدریجی (`Progressive disclosure / Lazy Loading`):** دادن یک فهرست کوتاه در ابتدا و باز کردن جزئیات کامل فقط وقتی واقعاً به آن نیاز شد تا کانتکست شلوغ نشود.
 
 ---
 
@@ -183,7 +181,7 @@ If the skill didn't fire, the description didn't match how you actually ask. Rew
 > 💡 **خلاصه اجرایی:** یک ساب‌ایجنت، یک نشست تازه و موازی از کلود است که توسط ایجنت اصلی برای انجام کاری مشخص و متمرکز متولد می‌شود.
 
 ### تبیین مفهومی و اصول مهندسی
-مشکل کارهای بزرگ در هوش مصنوعی این است که لاگ‌های پرحجم و جستجوهای پراکنده، کانتکست ایجنت اصلی را آلوده و کند می‌کنند. ساب‌ایجنت در یک کانتکست ایزوله متولد می‌شود، تمام جستجوها و آزمایش‌ها را انجام می‌دهد، و صرفاً یک «چکیده خالص و نتیجه نهایی» به ایجنت اصلی برمی‌گرداند.
+مشکل کارهای بزرگ در هوش مصنوعی این است که لاگ‌های پرحجم و جستجوهای پراکنده، کانتکست ایجنت اصلی را آلوده و کند می‌کنند (**Context Pollution**). ساب‌ایجنت در یک کانتکست ایزوله (**Subagent Isolation**) متولد می‌شود، تمام جستجوها و آزمایش‌ها را انجام می‌دهد، و صرفاً یک **«چکیده خالص و نتیجه نهایی»** به ایجنت اصلی برمی‌گرداند.
 
 ### 📝 آزمون سنجش درک مطلب و تمرین فصل
 **پرسش 1:** چه زمانی استفاده از یک ساب‌ایجنت (Subagent) تصمیم درستی است؟
@@ -208,12 +206,9 @@ If the skill didn't fire, the description didn't match how you actually ask. Rew
 <p>ساب‌ایجنت یک خلاصه استخراج‌شده و نهایی از پاسخ تسک برمی‌گرداند؛ بنابراین کانتکست ایجنت اصلی سبک و شفاف باقی می‌ماند.</p>
 </details>
 
-#### 📚 واژگان تخصصی این درس:
-- **Subagent:** A separate agent the main agent spins up for a bounded task, with its own context window; only its final report comes back.
-- **Agent:** A model wired to tools and a loop: it reads, acts, checks the result, and goes again until the task is done or you stop it.
-- **Context:** Everything the agent currently has in front of it that bears on the task: loaded files, your messages, tool results so far.
-- **Context window:** The fixed-size buffer of tokens a model can read in one request; if something isn't in it, the model can't see it.
-- **System prompt:** The standing instructions the harness puts in front of every request: who the agent is, what tools it has, how it should behave.
+#### 📚 واژگان و اسلنگ تخصصی این درس:
+- **ساب‌ایجنت (`Subagent`):** ایجنت مستقلی که ایجنت اصلی برای یک ماموریت محدود با کانتکست تمیز و ایزوله می‌فرستد و فقط گزارش نهایی‌اش را می‌گیرد.
+- **پرامپت سیستمی (`System prompt`):** دستورالعمل‌های پایه که محیط اجرا جلوی هر درخواست می‌گذارد تا نقش، ابزارها و رفتار ایجنت را تنظیم کند.
 
 ---
 
@@ -224,7 +219,7 @@ If the skill didn't fire, the description didn't match how you actually ask. Rew
 > 💡 **خلاصه اجرایی:** در مود برنامه‌ریزی، ایجنت اجازه خواندن، جستجو و استدلال دارد، اما حق دستکاری کدها یا اجرای کامندهای مخرب را ندارد.
 
 ### تبیین مفهومی و اصول مهندسی
-کلید میانبر Shift+Tab شما را بین مود معمولی و مود Plan جابه‌جا می‌کند (یا از طریق فلگ `--permission-mode plan`). در این مود، ایجنت مخزن را شخم می‌زند و یک نقشه راه گام‌به‌گام و تاییدپذیر ارائه می‌دهد. بعد از توافق بر سر پلن، مود را تغییر می‌دهید تا اجرای سریع آغاز شود.
+کلید میانبر `Shift+Tab` تو را بین مود معمولی و مود Plan جابه‌جا می‌کند (یا از طریق فلگ `--permission-mode plan`). در این مود، ایجنت مخزن را شخم می‌زند و یک نقشه راه گام‌به‌گام و تاییدپذیر ارائه می‌دهد. بعد از توافق بر سر پلن، مود را تغییر می‌دهی تا اجرای سریع آغاز شود (**Plan-then-Execute**).
 
 ### 💬 شبیه‌ساز مکالمه زنده و اجرای چرخه ایجنت (Sandbox Transcript)
 ```text
@@ -245,18 +240,17 @@ No edits yet. Approve to proceed.
 ### 📝 آزمون سنجش درک مطلب و تمرین فصل
 **پرسش 1:** چرا در مود برنامه‌ریزی (Plan Mode) ویرایش فایل‌ها ممنوع است؟
 - **الف)** چون مدل‌های هوش مصنوعی توانایی نوشتن در این مود را ندارند.
-- **ب)** تا ایجنت قبل از دستکاری کدهای سیستم، فرصت کاوش عمیق، درک معماری و جلب رضایت شما روی نقشه راه را پیدا کند.
+- **ب)** تا ایجنت قبل از دستکاری کدهای سیستم، فرصت کاوش عمیق، درک معماری و جلب رضایت تو روی نقشه راه را پیدا کند.
 - **ج)** برای صرفه‌جویی در فضای هارد دیسک.
 - **د)** چون گیت در مود پلن قفل می‌شود.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
 <p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
-<p>مود پلن فضایی امن برای تفکر خالص و تحلیل ریسک است بدون این‌که نگران شکستن کدها قبل از توافق نهایی باشید.</p>
+<p>مود پلن فضایی امن برای تفکر خالص و تحلیل ریسک است بدون این‌که نگران شکستن کدها قبل از توافق نهایی باشی.</p>
 </details>
 
-#### 📚 واژگان تخصصی این درس:
-- **Plan mode:** A read-only agent mode: the agent may search and read, but must propose a plan for your approval before it edits anything.
-- **Session:** One continuous run with an agent, from an empty context to the moment you clear it, close it, or hand its work off.
+#### 📚 واژگان و اسلنگ تخصصی این درس:
+- **مود برنامه‌ریزی (`Plan Mode`):** حالت فقط-خواندنی ایجنت؛ اجازه تحقیق و خواندن دارد، اما پیش از تایید نقشه راه توسط تو هیچ خط کدی را دست نمی‌زند.
 
 ---
 
@@ -264,25 +258,34 @@ No edits yet. Approve to proceed.
 
 **برچسب:** `کارگاه عملی 🛠️` | **شناسه درس:** `cc-16-hooks` | **زمان مطالعه:** ۸ دقیقه
 
-> 💡 **خلاصه اجرایی:** هوک‌ها به شما اجازه می‌دهند منطق سفارشی خود را درون حلقه ایجنت تزریق کنید: اجرای اجباری لینتر یا جلوگیری از دستورات پرخطر.
+> 💡 **خلاصه اجرایی:** هوک‌ها به تو اجازه می‌دهند منطق قطعی و سفارشی خودت را درون حلقه ایجنت تزریق کنی: اجرای اجباری لینتر یا مسدود کردن دستورات پرخطر.
 
 ### تبیین مفهومی و اصول مهندسی
 دو نوع هوک اصلی داریم:
-- PreToolUse: پیش از اجرای یک ابزار شل یا ادیت فعال می‌شود؛ اگر اسکریپت خروجی غیر صفر (مثل exit 2) برگرداند، عملیات ایجنت متوقف شده و به کاربر گزارش می‌شود.
-- PostToolUse: بلافاصله پس از ادیت فایل اجرا می‌شود؛ مثلاً اجرای خودکار prettier یا eslint تا کدهای تولیدی همیشه استاندارد و تمیز بمانند.
+- **`PreToolUse`:** پیش از اجرای یک ابزار شل یا ادیت فعال می‌شود؛ اگر اسکریپت کد خروج غیرصفر (مثل `exit 2`) برگرداند، عملیات ایجنت متوقف شده و دلیلش به مدل گزارش می‌شود.
+- **`PostToolUse`:** بلافاصله پس از ادیت فایل اجرا می‌شود؛ مثلاً اجرای خودکار `prettier` یا `eslint` تا کدهای تولیدی همیشه استاندارد و تمیز بمانند.
+
+```mermaid
+flowchart LR
+    T["فراخوانی ابزار توسط ایجنت (Tool Call)"] --> PRE["PreToolUse Hook (بررسی امنیتی)"]
+    PRE -- "exit 2 (مسدود)" --> BLK["توقف اجرا و ارسال خطا به مدل"]
+    PRE -- "exit 0 (مجاز)" --> RUN["اجرای ابزار (Edit / Write / Bash)"]
+    RUN --> POST["PostToolUse Hook (Prettier / ESLint)"]
+    POST --> NEXT["ادامه چرخه ایجنت"]
+```
 
 ### 🛠️ کارگاه عملی و مراحل گام‌به‌گام (Hands-on Walkthrough)
-#### گام 01: Open the settings file
-Create or open the project settings.
-- **روش راستی‌آزمایی:** `An empty or existing settings.json opens.`
+#### گام 01: باز کردن فایل تنظیمات
+فایل تنظیمات پروژه در مسیر `.claude/settings.json` (یا تنظیمات شخصی در `.claude/settings.local.json`) را بساز یا باز کن.
+- **روش راستی‌آزمایی:** فایل `settings.json` (خالی یا با تنظیمات قبلی) باز می‌شود.
 
-#### گام 02: Add a post-edit format hook
-Run prettier on every Edit/Write to keep code consistent without asking the agent.
-- **روش راستی‌آزمایی:** `After the agent edits a file, you see prettier run in the tool stream.`
+#### گام 02: افزودن هوک فرمت خودکار (`PostToolUse`)
+روی هر `Edit` یا `Write` دستور `prettier` را ست کن تا بدون نیاز به یادآوری، کد همیشه تمیز بماند.
+- **روش راستی‌آزمایی:** بعد از هر ویرایش فایل توسط ایجنت، اجرای خودکار `prettier` را در جریان ابزارها می‌بینی.
 
-#### گام 03: Add a pre-bash safety hook
-Block the agent from running risky commands without asking. The hook intercepts and you decide.
-- **روش راستی‌آزمایی:** `Bash calls now route through your script. Add a deny list for things like `rm -rf /` and `git push --force`.`
+#### گام 03: افزودن هوک ایمنی قبل از شل (`PreToolUse`)
+اجازه نده ایجنت دستورات خطرناک را بی‌سروصدا ران کند؛ هوک جلویش را می‌گیرد و تو تصمیم می‌گیری.
+- **روش راستی‌آزمایی:** فراخوانی‌های `Bash` از اسکریپت تو عبور می‌کنند و یک لیست ممنوعه برای مواردی مثل `rm -rf /` یا `git push --force` فعال می‌شود.
 
 > 📘 **ساختار واقعی JSON هوک‌ها (در `.claude/settings.json` یا `.claude/settings.local.json`):**
 > فایل تنظیمات کلود کد در مسیر `.claude/settings.json` (مشترک در گیت) یا `.claude/settings.local.json` (تنظیمات شخصی بدون کامیت) قرار می‌گیرد. درون هر رویداد (`PreToolUse` / `PostToolUse`)، دستورات باید داخل آرایه‌ی `"hooks"` با نوع `"type": "command"` تعریف شوند:
@@ -304,17 +307,15 @@ Block the agent from running risky commands without asking. The hook intercepts 
 - **الف)** در کرنل سیستم‌عامل.
 - **ب)** در فایل تنظیمات کلود کد در مسیر `.claude/settings.json` (یا `.claude/settings.local.json` برای تنظیمات شخصی) تحت کلید `hooks`.
 - **ج)** در داخل کدهای سورس برنامه.
-- **د)** در متغیرهای فایل .env.
+- **د)** در متغیرهای فایل `.env`.
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
 <p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
 <p>هوک‌ها درون فایل <code>.claude/settings.json</code> (یا <code>.claude/settings.local.json</code>) و زیر کلید <code>hooks</code> با ساختار آرایه‌ی <code>hooks</code> و <code>"type": "command"</code> تعریف می‌شوند و به ابزارها و الگوهای دستورات متصل می‌گردند.</p>
 </details>
 
-#### 📚 واژگان تخصصی این درس:
-- **Agent:** A model wired to tools and a loop: it reads, acts, checks the result, and goes again until the task is done or you stop it.
-- **Hooks:** Commands you configure the harness to run at fixed moments, such as before or after a tool call, regardless of what the model wants.
-- **Tool call:** The model's request to run a tool: a structured message naming the tool and its arguments, which the harness then executes.
+#### 📚 واژگان و اسلنگ تخصصی این درس:
+- **هوک‌ها (`Hooks`):** دستورات قطعی و اتوماتیکی که فارغ از تصمیم مدل، دقیقاً قبل یا بعد از فراخوانی ابزارها اجرا می‌شوند (مثل گاردریل مکانیکی).
 
 ---
 
@@ -325,7 +326,17 @@ Block the agent from running risky commands without asking. The hook intercepts 
 > 💡 **خلاصه اجرایی:** پروتکل MCP (Model Context Protocol) استاندارد باز برای اتصال کلود به دیتابیس‌ها، مرورگرها، مستندات، ایشیوهای گیت‌هاب و سرویس‌های خارجی است.
 
 ### تبیین مفهومی و اصول مهندسی
-ابزارهای توکار کلود کد، به ایجنت یک ترمینال روی رایانه شما می‌دهند؛ اما سرورهای MCP به ایجنت دسترسی به کل اینترنت، دیتابیس‌های Postgres و Mongo، ایشیوهای گیت‌هاب و جیرا، و حتی کنسول‌های ابری را اهدا می‌کنند. اتصال این سرورها با دستور تک‌خطی `claude mcp add` انجام می‌شود.
+ابزارهای توکار کلود کد، به ایجنت یک ترمینال روی سیستم تو می‌دهند؛ اما سرورهای **MCP** دسترسی به دیتابیس‌های Postgres و Mongo، ایشیوهای گیت‌هاب و جیرا، مرورگر و کنسول‌های ابری را به ایجنت اضافه می‌کنند. اتصال این سرورها با دستور تک‌خطی `claude mcp add` انجام می‌شود.
+
+```mermaid
+flowchart TD
+    M["ایجنت اصلی (Main Agent + CLAUDE.md)"] --> S["Subagent (کانتکست ایزوله سرچ/تست)"]
+    S -- "خلاصه نهایی تمیز" --> M
+    M <--> C["MCP Client (پروتکل استاندارد)"]
+    C <--> G["GitHub MCP (ایشیو و PR)"]
+    C <--> D["Postgres MCP (اسکیما و کوئری)"]
+    C <--> B["Browser / Docs MCP (مرورگر و مستندات)"]
+```
 
 ### 📝 آزمون سنجش درک مطلب و تمرین فصل
 **پرسش 1:** پروتکل MCP (Model Context Protocol) چه وظیفه‌ای دارد؟
@@ -336,18 +347,16 @@ Block the agent from running risky commands without asking. The hook intercepts 
 
 <details><summary>💡 مشاهده پاسخ صحیح و تحلیل تشریحی</summary>
 <p><strong>پاسخ صحیح: گزینه «ب»</strong></p>
-<p>پروتکل MCP پلی جهان‌شمول است که به ایجنت‌ها اجازه می‌دهد به جای محدود شدن به ترمینال محلی، با تمام سرویس‌های دنیای وب سخن بگویند.</p>
+<p>پروتکل MCP پلی جهان‌شمول (شبیه USB-C دنیای ایجنت‌ها) است که به مدل‌ها اجازه می‌دهد به‌جای محدود شدن به ترمینال محلی، با سرویس‌های بیرونی حرف بزنند.</p>
 </details>
 
-#### 📚 واژگان تخصصی این درس:
-- **MCP:** Model Context Protocol: an open standard for plugging external tool servers into any agent harness.
-- **Tool:** A named capability the harness lets the model invoke, such as reading a file, running a shell command or fetching a page.
-- **Agent:** A model wired to tools and a loop: it reads, acts, checks the result, and goes again until the task is done or you stop it.
+#### 📚 واژگان و اسلنگ تخصصی این درس:
+- **پروتکل متنی مدل (`MCP`):** استاندارد باز معرفی‌شده توسط Anthropic (مثل درگاه USB-C) برای وصل کردن هر سرویس و ابزار بیرونی به ایجنت.
 
 ---
 
 ## ✅ جمع‌بندی فصل سوم: قابلیت‌های پیشرفته و قدرت‌بخش
-- تسلط بر مفاهیم و فرامین مطرح‌شده در این فصل پایه و اساس موفقیت شما در ادامه مسیر است.
-- همواره پیش از ورود به فصل بعد، تمرینات و فرامین را در یک پروژه واقعی تست کنید.
+- تسلط بر مفاهیم و فرامین مطرح‌شده در این فصل پایه و اساس موفقیت تو در ادامه مسیر است.
+- همیشه پیش از ورود به فصل بعد، تمرینات و فرامین را در یک پروژه واقعی تست کن.
 
 ➡️ **گام بعدی:** [رفتن به ۰۴ — الگوها و تکنیک‌های وایب کدینگ](./04-vibe-coding-patterns.md)
